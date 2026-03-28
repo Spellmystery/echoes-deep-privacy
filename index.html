@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — Echoes of the Deep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --deep: #040d1a;
+      --abyss: #070f20;
+      --surface: #0b1628;
+      --glow: #1a4a7a;
+      --accent: #3a8fd4;
+      --crystal: #7ecfff;
+      --foam: #c8e8ff;
+      --text: #a8c8e8;
+      --text-dim: #5a7a9a;
+      --border: rgba(58, 143, 212, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--deep);
+      color: var(--text);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated deep background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(10,40,80,0.6) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 60%, rgba(20,60,110,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 40%, rgba(15,50,95,0.25) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Particles ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--crystal);
+      border-radius: 50%;
+      opacity: 0;
+      animation: drift var(--dur, 12s) var(--delay, 0s) infinite ease-in-out;
+    }
+    @keyframes drift {
+      0%   { opacity: 0; transform: translateY(100vh) translateX(0); }
+      10%  { opacity: var(--op, 0.4); }
+      90%  { opacity: var(--op, 0.4); }
+      100% { opacity: 0; transform: translateY(-10vh) translateX(var(--drift, 20px)); }
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 32px 100px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .orb {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a8e4ff, #1a6aaa 50%, #042040);
+      box-shadow:
+        0 0 30px rgba(58, 143, 212, 0.5),
+        0 0 60px rgba(58, 143, 212, 0.2),
+        inset 0 0 20px rgba(255,255,255,0.1);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(58,143,212,0.5), 0 0 60px rgba(58,143,212,0.2); }
+      50%       { box-shadow: 0 0 45px rgba(58,143,212,0.7), 0 0 90px rgba(58,143,212,0.3); }
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 600;
+      color: var(--crystal);
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 30px rgba(126,207,255,0.4);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      font-style: italic;
+    }
+
+    .divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 28px auto 0;
+    }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 48px;
+      padding: 32px 36px;
+      background: rgba(11, 22, 40, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s;
+    }
+    .section:hover {
+      border-color: rgba(58, 143, 212, 0.3);
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p { margin-bottom: 14px; color: var(--text); }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      margin: 10px 0 14px 0;
+    }
+    ul li {
+      padding: 5px 0 5px 20px;
+      position: relative;
+      color: var(--text);
+    }
+    ul li::before {
+      content: '◆';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.5rem;
+      top: 10px;
+    }
+
+    a {
+      color: var(--crystal);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(126,207,255,0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    a:hover {
+      color: #fff;
+      border-color: rgba(126,207,255,0.8);
+    }
+
+    .highlight {
+      color: var(--foam);
+      font-weight: 400;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(58,143,212,0.15);
+      border: 1px solid rgba(58,143,212,0.3);
+      border-radius: 3px;
+      padding: 1px 8px;
+      font-size: 0.85rem;
+      color: var(--crystal);
+      font-family: monospace;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      font-style: italic;
+      margin-top: 20px;
+    }
+    footer .wave {
+      font-size: 1.4rem;
+      display: block;
+      margin-bottom: 10px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="orb"></div>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Echoes of the Deep &nbsp;·&nbsp; com.kostasvouk.echoesdeep</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="section">
+    <h2>Overview</h2>
+    <p>This Privacy Policy describes how <span class="highlight">Kostas Vouk</span> ("I", "me", "the developer") handles information in connection with the mobile game <span class="highlight">Echoes of the Deep</span> ("the Game"), available on Google Play.</p>
+    <p>I am committed to protecting your privacy. This policy is GDPR-compliant and applies to all users, including those in the European Economic Area (EEA).</p>
+    <p><span class="highlight">Last updated:</span> March 28, 2025</p>
+  </div>
+
+  <div class="section">
+    <h2>Data I Do Not Collect</h2>
+    <p>Echoes of the Deep does <span class="highlight">not</span> require you to create an account. I do not directly collect, store, or transmit:</p>
+    <ul>
+      <li>Your name, email address, or any personally identifiable information</li>
+      <li>Location data</li>
+      <li>Device contacts, camera, or microphone data</li>
+      <li>Any data to my own servers — there are no backend servers for this game</li>
+    </ul>
+    <p>Your game progress is saved <span class="highlight">locally on your device only</span>, in a file named <span class="tag">echoes_of_the_deep_save.json</span>.</p>
+  </div>
+
+  <div class="section">
+    <h2>Third-Party Services</h2>
+    <p>The Game integrates the following third-party services, which may collect data according to their own privacy policies:</p>
+
+    <p><span class="highlight">Google AdMob</span> — used to display advertisements. AdMob may collect device identifiers and usage data to serve personalised or non-personalised ads. As this app is available in Greece and the EEA, consent is handled in accordance with GDPR and Google's EU User Consent Policy.</p>
+    <ul>
+      <li>AdMob Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></li>
+      <li>You can opt out of personalised ads via your device settings under <em>Google → Ads → Opt out of Ads Personalisation</em></li>
+    </ul>
+
+    <p><span class="highlight">Google Play Billing</span> — used to process the optional "Remove Ads" in-app purchase. All payment processing is handled entirely by Google Play. I do not receive or store your payment details.</p>
+    <ul>
+      <li>Google Play Terms: <a href="https://play.google.com/about/play-terms/" target="_blank">play.google.com/about/play-terms</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>In-App Purchases</h2>
+    <p>The Game offers a single optional in-app purchase: <span class="tag">Remove Ads</span>. This is a one-time purchase processed securely by Google Play. I do not have access to your payment information.</p>
+    <p>If you reinstall the Game or switch devices, you can restore your purchase using the <span class="highlight">Restore Purchases</span> button in the settings menu.</p>
+  </div>
+
+  <div class="section">
+    <h2>Children's Privacy</h2>
+    <p>Echoes of the Deep is not directed at children under the age of 13. I do not knowingly collect personal information from children. If you believe a child has provided personal information through the Game, please contact me so I can take appropriate action.</p>
+  </div>
+
+  <div class="section">
+    <h2>Your Rights (GDPR)</h2>
+    <p>If you are located in the EEA, you have the following rights under the General Data Protection Regulation:</p>
+    <ul>
+      <li>The right to access any personal data held about you</li>
+      <li>The right to request deletion of your data</li>
+      <li>The right to object to or restrict processing</li>
+      <li>The right to data portability</li>
+      <li>The right to withdraw consent for personalised advertising at any time</li>
+    </ul>
+    <p>As the Game does not collect personal data on my own servers, most of these rights are exercisable directly through Google's platform. For any queries, contact me at the address below.</p>
+  </div>
+
+  <div class="section">
+    <h2>Data Retention</h2>
+    <p>Since all game data is stored locally on your device, you can delete it at any time by uninstalling the Game or clearing the app's data through your device settings. I retain no data on external servers.</p>
+  </div>
+
+  <div class="section">
+    <h2>Changes to This Policy</h2>
+    <p>I may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of the Game after changes constitutes your acceptance of the revised policy.</p>
+  </div>
+
+  <div class="section">
+    <h2>Contact</h2>
+    <p>If you have any questions or concerns about this Privacy Policy, please contact me:</p>
+    <ul>
+      <li>Developer: <span class="highlight">Kostas Vouk</span></li>
+      <li>Package: <span class="tag">com.kostasvouk.echoesdeep</span></li>
+      <li>Platform: <a href="https://play.google.com/store/apps/details?id=com.kostasvouk.echoesdeep" target="_blank">Google Play</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="wave">〰</span>
+    Echoes of the Deep &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; Kostas Vouk
+  </footer>
+
+</div>
+
+<script>
+  // Generate drifting particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.setProperty('--dur', (10 + Math.random() * 14) + 's');
+    p.style.setProperty('--delay', (Math.random() * 12) + 's');
+    p.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+    p.style.setProperty('--op', (0.2 + Math.random() * 0.5).toFixed(2));
+    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+    container.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
